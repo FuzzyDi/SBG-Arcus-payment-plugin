@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+
+    <!-- metainf -->
+    <entry key="service.arcus.name">ARCUS (пин-пад)</entry>
+    <entry key="payment.arcus.name">Оплата картой (ARCUS)</entry>
+
+    <entry key="arcus.workdir.option">ARCUS workdir (где rc.out/cheq.out)</entry>
+    <entry key="arcus.cashreg.path.option">Путь к cashreg</entry>
+    <entry key="arcus.currency.option">Код валюты (ISO 4217)</entry>
+    <entry key="arcus.amount.format.option">Формат суммы (minor или decimal)</entry>
+    <entry key="arcus.timeout.ms.option">Таймаут cashreg (мс)</entry>
+    <entry key="arcus.ui.ask.sum.option">Спрашивать сумму при оплате</entry>
+    <entry key="arcus.debug.option">Отладочное логирование</entry>
+
+    <entry key="allow.manual.rrn.input.option">Разрешить ручной ввод RRN</entry>
+    <entry key="allow.cash.fallback.option">Разрешить fallback на наличный возврат, если нет RRN</entry>
+    <entry key="allow.refund.multiple.transactions.option">Разрешить объединенный возврат нескольких транзакций</entry>
+
+    <entry key="arcus.rc.field">ARCUS: код ответа</entry>
+    <entry key="arcus.rc.text.field">ARCUS: текст ответа</entry>
+    <entry key="arcus.rrn.field">ARCUS: RRN</entry>
+    <entry key="arcus.original.rrn.field">ARCUS: RRN исходной оплаты</entry>
+    <entry key="arcus.operation.number.field">ARCUS: № операции</entry>
+    <entry key="arcus.terminal.id.field">ARCUS: терминал</entry>
+    <entry key="arcus.merchant.id.field">ARCUS: торговец</entry>
+    <entry key="arcus.sn.field">ARCUS: SN</entry>
+    <entry key="arcus.datetime.field">ARCUS: дата/время</entry>
+    <entry key="arcus.card.mask.field">ARCUS: карта</entry>
+    <entry key="arcus.card.type.field">ARCUS: тип карты</entry>
+
+    <!-- UI -->
+    <entry key="connecting">Связь с терминалом…</entry>
+    <entry key="enter.sum.to.pay">Введите сумму к оплате</entry>
+    <entry key="enter.sum.to.refund">Введите сумму к возврату</entry>
+
+    <entry key="rrn.input.title">RRN исходной оплаты</entry>
+    <entry key="rrn.input.hint">Введите RRN (пример: 028054548257)</entry>
+    <entry key="rrn.input.invalid">Некорректный RRN. Нужно 8–20 цифр.</entry>
+
+    <entry key="terminal.busy">Терминал занят: дождитесь завершения операции.</entry>
+    <entry key="arcus.exec.missing">Не найден cashreg: проверьте настройки ARCUS.</entry>
+    <entry key="arcus.workdir.missing">Не найден ARCUS workdir: проверьте настройки ARCUS.</entry>
+
+    <entry key="operation.failed">Операция отклонена терминалом</entry>
+    <entry key="operation.timeout">Превышено время ожидания ответа терминала</entry>
+    <entry key="operation.canceled">Операция отменена</entry>
+
+    <entry key="combined.refund.not.supported">ARCUS не поддерживает объединенный возврат нескольких транзакций.</entry>
+    <entry key="internal.error">Внутренняя ошибка плагина</entry>
+
+</properties>

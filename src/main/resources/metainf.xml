@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SetIntegration set10-api-version="0.0.0_DO_NOT_CHANGE_VERSION-SNAPSHOT"
+                version="1.0.0"
+                xmlns="http://crystals.ru/set10/api/metainf"
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xsi:schemaLocation="http://crystals.ru/set10/api/metainf metainf.xsd ">
+
+    <ExternalService serviceType="PAYMENT" localeKey="service.arcus.name" id="sbg.arcus.service">
+        <Description>Оплата/возврат через ARCUS (пин-пад в USB, cashreg + файловый обмен).</Description>
+
+        <Options>
+            <String key="arcus.workdir" localeKey="arcus.workdir.option"/>
+            <String key="arcus.cashreg.path" localeKey="arcus.cashreg.path.option"/>
+            <Integer key="arcus.currency" localeKey="arcus.currency.option" minValue="1" maxValue="999"/>
+            <String key="arcus.amount.format" localeKey="arcus.amount.format.option"/>
+            <Integer key="arcus.timeout.ms" localeKey="arcus.timeout.ms.option" minValue="1000" maxValue="600000"/>
+            <Boolean key="arcus.ui.ask.sum" localeKey="arcus.ui.ask.sum.option"/>
+            <Boolean key="arcus.debug" localeKey="arcus.debug.option"/>
+        </Options>
+
+        <PaymentPlugin paymentType="ELECTRONIC" localeKey="payment.arcus.name" id="uz.sbg.arcus.payment">
+            <Description>Платёжный плагин ARCUS с поддержкой возврата по RRN (/o3 ... /r{rrn}).</Description>
+
+            <Options>
+                <Boolean key="allow.manual.rrn.input" localeKey="allow.manual.rrn.input.option"/>
+                <Boolean key="allow.cash.fallback" localeKey="allow.cash.fallback.option"/>
+                <Boolean key="allow.refund.multiple.transactions" localeKey="allow.refund.multiple.transactions.option"/>
+            </Options>
+
+            <PersistedField exportable="true" key="arcus.rc" visible="true" localeKey="arcus.rc.field" />
+            <PersistedField exportable="true" key="arcus.rc.text" visible="true" localeKey="arcus.rc.text.field" />
+            <PersistedField exportable="true" key="arcus.rrn" visible="true" localeKey="arcus.rrn.field" />
+            <PersistedField exportable="true" key="arcus.original.rrn" visible="true" localeKey="arcus.original.rrn.field" />
+            <PersistedField exportable="true" key="arcus.operation.number" visible="true" localeKey="arcus.operation.number.field" />
+            <PersistedField exportable="true" key="arcus.terminal.id" visible="true" localeKey="arcus.terminal.id.field" />
+            <PersistedField exportable="true" key="arcus.merchant.id" visible="false" localeKey="arcus.merchant.id.field" />
+            <PersistedField exportable="true" key="arcus.sn" visible="false" localeKey="arcus.sn.field" />
+            <PersistedField exportable="true" key="arcus.datetime" visible="true" localeKey="arcus.datetime.field" />
+            <PersistedField exportable="true" key="arcus.card.mask" visible="true" localeKey="arcus.card.mask.field" />
+            <PersistedField exportable="true" key="arcus.card.type" visible="true" localeKey="arcus.card.type.field" />
+        </PaymentPlugin>
+
+    </ExternalService>
+
+</SetIntegration>

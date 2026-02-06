@@ -1,0 +1,10 @@
+/target/
+*.iml
+.idea/
+.classpath
+.project
+.settings/
+*.log
+*.jar
+# вы можете локально положить Set API jar в /lib, но не коммитить
+/lib/

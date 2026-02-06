@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+
+    <!-- metainf -->
+    <entry key="service.arcus.name">ARCUS (pinpad)</entry>
+    <entry key="payment.arcus.name">Card payment (ARCUS)</entry>
+
+    <entry key="arcus.workdir.option">ARCUS workdir (rc.out/cheq.out location)</entry>
+    <entry key="arcus.cashreg.path.option">cashreg path</entry>
+    <entry key="arcus.currency.option">Currency code (ISO 4217)</entry>
+    <entry key="arcus.amount.format.option">Amount format (minor or decimal)</entry>
+    <entry key="arcus.timeout.ms.option">cashreg timeout (ms)</entry>
+    <entry key="arcus.ui.ask.sum.option">Ask sum on payment</entry>
+    <entry key="arcus.debug.option">Debug logging</entry>
+
+    <entry key="allow.manual.rrn.input.option">Allow manual RRN input</entry>
+    <entry key="allow.cash.fallback.option">Allow cash fallback when no RRN</entry>
+    <entry key="allow.refund.multiple.transactions.option">Allow grouped refund</entry>
+
+    <entry key="arcus.rc.field">ARCUS: response code</entry>
+    <entry key="arcus.rc.text.field">ARCUS: response text</entry>
+    <entry key="arcus.rrn.field">ARCUS: RRN</entry>
+    <entry key="arcus.original.rrn.field">ARCUS: original payment RRN</entry>
+    <entry key="arcus.operation.number.field">ARCUS: operation #</entry>
+    <entry key="arcus.terminal.id.field">ARCUS: terminal</entry>
+    <entry key="arcus.merchant.id.field">ARCUS: merchant</entry>
+    <entry key="arcus.sn.field">ARCUS: SN</entry>
+    <entry key="arcus.datetime.field">ARCUS: date/time</entry>
+    <entry key="arcus.card.mask.field">ARCUS: card</entry>
+    <entry key="arcus.card.type.field">ARCUS: card type</entry>
+
+    <!-- UI -->
+    <entry key="connecting">Connecting to terminal…</entry>
+    <entry key="enter.sum.to.pay">Enter amount to pay</entry>
+    <entry key="enter.sum.to.refund">Enter amount to refund</entry>
+
+    <entry key="rrn.input.title">Original payment RRN</entry>
+    <entry key="rrn.input.hint">Enter RRN (example: 028054548257)</entry>
+    <entry key="rrn.input.invalid">Invalid RRN. Must be 8–20 digits.</entry>
+
+    <entry key="terminal.busy">Terminal is busy. Please wait for operation to finish.</entry>
+    <entry key="arcus.exec.missing">cashreg not found. Check ARCUS settings.</entry>
+    <entry key="arcus.workdir.missing">ARCUS workdir not found. Check ARCUS settings.</entry>
+
+    <entry key="operation.failed">Operation declined by terminal</entry>
+    <entry key="operation.timeout">Terminal response timeout</entry>
+    <entry key="operation.canceled">Operation canceled</entry>
+
+    <entry key="combined.refund.not.supported">ARCUS does not support grouped refund of multiple transactions.</entry>
+    <entry key="internal.error">Internal plugin error</entry>
+
+</properties>

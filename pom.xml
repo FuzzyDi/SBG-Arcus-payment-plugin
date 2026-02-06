@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>uz.sbg</groupId>
+    <artifactId>sbg-arcus-payment-plugin</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>SBGArcusPaymentPlugin</name>
+
+    <properties>
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.build.timestamp.format>dd.MM.yyyy HH:mm:ss</maven.build.timestamp.format>
+        <set10pos.api.version>0.0.0_DO_NOT_CHANGE_VERSION-SNAPSHOT</set10pos.api.version>
+    </properties>
+
+    <dependencies>
+        <!--
+          Set10 POS API JAR НЕ кладём в репозиторий.
+          Установите JAR в локальный Maven repo командой из README.md.
+        -->
+        <dependency>
+            <groupId>ru.crystals.api</groupId>
+            <artifactId>set10pos-api</artifactId>
+            <version>${set10pos.api.version}</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>${maven.compiler.source}</source>
+                    <target>${maven.compiler.target}</target>
+                    <encoding>${project.build.sourceEncoding}</encoding>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.3.0</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
+                            <addDefaultSpecificationEntries>true</addDefaultSpecificationEntries>
+                        </manifest>
+                        <manifestEntries>
+                            <Build-Date>${maven.build.timestamp}</Build-Date>
+                            <Implementation-Version>${project.version}</Implementation-Version>
+                            <Implementation-Vendor>SBG</Implementation-Vendor>
+                            <Project>${project.name}</Project>
+                            <Build-Machine>${env.HOSTNAME}</Build-Machine>
+                            <Branch>local</Branch>
+                            <Revision>unknown</Revision>
+                            <Vendor-URL>https://sbg.network/</Vendor-URL>
+                        </manifestEntries>
+                    </archive>
+                </configuration>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>
