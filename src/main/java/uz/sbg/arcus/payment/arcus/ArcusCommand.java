@@ -13,10 +13,10 @@ public final class ArcusCommand {
 
     private final int operation;
     private final BigDecimal amount; // может быть null для операций без суммы
-    private final int currency;
+    private final Integer currency;  // null, когда ARCUS-команда не принимает /c
     private final String rrn; // может быть null
 
-    private ArcusCommand(int operation, BigDecimal amount, int currency, String rrn) {
+    private ArcusCommand(int operation, BigDecimal amount, Integer currency, String rrn) {
         this.operation = operation;
         this.amount = amount;
         this.currency = currency;
@@ -28,6 +28,8 @@ public final class ArcusCommand {
     }
 
     public static ArcusCommand refund(BigDecimal amount, int currency, String rrn) {
+        // Возврат вне текущей банковской смены или частичный возврат:
+        // /o3 /a<сумма в минимальных единицах> /c<валюта> /r<RRN>
         return new ArcusCommand(3, amount, currency, rrn);
     }
 
@@ -40,14 +42,20 @@ public final class ArcusCommand {
         return cancelLast(null, DEFAULT_CURRENCY);
     }
 
-    public static ArcusCommand cancelByRrn(BigDecimal amount, int currency, String rrn) {
-        // универсальная отмена (по ops.ini обычно o4)
-        return new ArcusCommand(4, amount, currency, rrn);
+    /**
+     * Универсальная отмена исходной операции по RRN в текущей банковской смене.
+     *
+     * Параметры amount/currency оставлены в сигнатуре для обратной совместимости
+     * с существующим вызовом из doPaymentCancel(), но намеренно не передаются
+     * в cashreg. Правильный формат команды: /o4 /r<RRN>.
+     */
+    public static ArcusCommand cancelByRrn(BigDecimal ignoredAmount, int ignoredCurrency, String rrn) {
+        return universalCancel(rrn);
     }
 
-    /** Универсальная отмена по RRN (без суммы). */
+    /** Универсальная отмена по RRN: строго /o4 /r<RRN>. */
     public static ArcusCommand universalCancel(String rrn) {
-        return cancelByRrn(null, DEFAULT_CURRENCY, rrn);
+        return new ArcusCommand(4, null, null, rrn);
     }
 
     public List<String> toArgs(AmountFormatter formatter) {
@@ -58,7 +66,9 @@ public final class ArcusCommand {
             args.add("/a" + formatter.format(amount));
         }
 
-        args.add("/c" + currency);
+        if (currency != null) {
+            args.add("/c" + currency);
+        }
 
         if (rrn != null && !rrn.trim().isEmpty()) {
             args.add("/r" + rrn.trim());
